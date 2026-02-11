@@ -643,5 +643,32 @@ if __name__ == "__main__":
     if not os.getenv("GOOGLE_API_KEY"):
         print("WARNING: GOOGLE_API_KEY is not set. Gemma agent won't work.")
     
+
+def main():
+    """Main entry point for the MCP server"""
+    # Get transport from environment or default to stdio
+    transport = os.environ.get("MCP_TRANSPORT", "stdio")
+    
+    # Only set these if using http transport
+    if transport == "http" or transport == "sse":
+        port = int(os.environ.get("PORT", 5000))
+        host = os.environ.get("HOST", "127.0.0.1")
+        os.environ["FASTMCP_HOST"] = host
+        os.environ["FASTMCP_PORT"] = str(port)
+        print(f"Starting MCP Consultation Server on {host}:{port} with {transport} transport")
+    else:
+        print(f"Starting MCP Consultation Server with {transport} transport")
+    
+    # Check API keys at startup but don't stop server
+    if not os.getenv("OPENAI_API_KEY"):
+        print("WARNING: OPENAI_API_KEY is not set. Darren and Sergey agents won't work.")
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        print("WARNING: ANTHROPIC_API_KEY is not set. Sonny agent won't work.")
+    if not os.getenv("GOOGLE_API_KEY"):
+        print("WARNING: GOOGLE_API_KEY is not set. Gemma agent won't work.")
+    
     # Run the MCP server with appropriate transport
     mcp.run(transport=transport)
+
+if __name__ == "__main__":
+    main()

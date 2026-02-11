@@ -1,0 +1,4 @@
+OPENAI_API_KEY=sk-test-key-for-testing
+ANTHROPIC_API_KEY=sk-ant-test-key-for-testing
+GOOGLE_API_KEY=AIza-test-key-for-testing
+MCP_TRANSPORT=stdio
